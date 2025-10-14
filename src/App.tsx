@@ -38,22 +38,22 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
-      <header className="bg-white shadow-sm border-b border-slate-200">
+    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-black">
+      <header className="bg-gray-950/50 backdrop-blur-xl border-b border-cyan-500/20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="p-2 bg-blue-600 rounded-lg">
+              <div className="p-2 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg shadow-lg shadow-cyan-500/50">
                 <Shield className="w-8 h-8 text-white" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold text-slate-900">DeepGuard</h1>
-                <p className="text-sm text-slate-600">Advanced AI Deepfake Detection</p>
+                <h1 className="text-3xl font-bold text-white tracking-tight">DEEPGUARD</h1>
+                <p className="text-sm text-cyan-400 font-mono">AI DETECTION SYSTEM</p>
               </div>
             </div>
             <button
               onClick={() => setIsHistoryOpen(true)}
-              className="flex items-center gap-2 px-4 py-2 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+              className="flex items-center gap-2 px-4 py-2 text-cyan-400 hover:text-cyan-300 hover:bg-cyan-500/10 rounded-lg transition-all border border-cyan-500/30 hover:border-cyan-400/50"
             >
               <History className="w-5 h-5" />
               <span className="font-medium">History</span>
@@ -66,19 +66,21 @@ function App() {
         {!result && !error && (
           <div className="flex flex-col items-center">
             <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-slate-900 mb-2">
-                Upload an Image for Analysis
+              <h2 className="text-3xl font-bold text-white mb-2 tracking-tight">
+                UPLOAD IMAGE FOR ANALYSIS
               </h2>
-              <p className="text-slate-600 max-w-2xl">
-                Our advanced AI system analyzes images for deepfake indicators including face-swap artifacts,
-                noise inconsistencies, GAN fingerprinting patterns, and metadata anomalies.
+              <p className="text-gray-400 max-w-2xl text-sm">
+                Advanced forensic analysis detecting face-swap artifacts, GAN patterns, noise inconsistencies, and metadata anomalies
               </p>
             </div>
             <FileUpload onFileSelect={handleFileSelect} isAnalyzing={isAnalyzing} />
             {isAnalyzing && (
               <div className="mt-8 flex flex-col items-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
-                <p className="mt-4 text-slate-600 font-medium">Analyzing image...</p>
+                <div className="relative">
+                  <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-cyan-500"></div>
+                  <div className="absolute inset-0 animate-ping rounded-full h-16 w-16 border-2 border-cyan-500 opacity-20"></div>
+                </div>
+                <p className="mt-6 text-cyan-400 font-mono text-sm tracking-wider">SCANNING IMAGE...</p>
               </div>
             )}
           </div>
@@ -86,12 +88,12 @@ function App() {
 
         {error && (
           <div className="max-w-2xl mx-auto">
-            <div className="bg-red-50 border border-red-200 rounded-lg p-6">
-              <h3 className="text-red-900 font-semibold mb-2">Analysis Error</h3>
-              <p className="text-red-700 mb-4">{error}</p>
+            <div className="bg-red-950/50 border border-red-500/50 rounded-lg p-6 backdrop-blur-xl">
+              <h3 className="text-red-400 font-semibold mb-2 font-mono">ANALYSIS ERROR</h3>
+              <p className="text-red-300 mb-4">{error}</p>
               <button
                 onClick={handleNewAnalysis}
-                className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
+                className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all shadow-lg shadow-red-600/50"
               >
                 Try Again
               </button>
@@ -104,22 +106,22 @@ function App() {
             <AnalysisResults result={result} />
             <button
               onClick={handleNewAnalysis}
-              className="mt-8 px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+              className="mt-8 px-8 py-3 bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-medium rounded-lg hover:from-cyan-500 hover:to-blue-500 transition-all shadow-lg shadow-cyan-600/50 border border-cyan-400/30"
             >
-              Analyze Another Image
+              SCAN ANOTHER IMAGE
             </button>
           </div>
         )}
       </main>
 
-      <footer className="bg-white border-t border-slate-200 mt-20">
+      <footer className="bg-gray-950/50 backdrop-blur-xl border-t border-cyan-500/20 mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="text-center text-slate-600 text-sm">
-            <p className="mb-2">
-              DeepGuard uses advanced forensic analysis to detect AI-manipulated media
+          <div className="text-center text-gray-500 text-xs font-mono">
+            <p className="mb-2 text-cyan-400/70">
+              DEEPGUARD // ADVANCED FORENSIC ANALYSIS SYSTEM
             </p>
-            <p className="text-slate-500">
-              Results are probability-based and should be used as guidance, not absolute proof
+            <p className="text-gray-600">
+              PROBABILITY-BASED DETECTION // NOT ABSOLUTE PROOF
             </p>
           </div>
         </div>

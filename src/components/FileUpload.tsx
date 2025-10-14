@@ -66,28 +66,28 @@ export function FileUpload({ onFileSelect, isAnalyzing }: FileUploadProps) {
         />
         <label
           htmlFor="file-upload"
-          className={`flex flex-col items-center justify-center w-full h-64 border-2 border-dashed rounded-lg cursor-pointer transition-all ${
+          className={`flex flex-col items-center justify-center w-full h-72 border-2 border-dashed rounded-lg cursor-pointer transition-all backdrop-blur-xl ${
             dragActive
-              ? 'border-blue-500 bg-blue-50'
-              : 'border-gray-300 bg-white hover:bg-gray-50'
+              ? 'border-cyan-500 bg-cyan-500/10 shadow-lg shadow-cyan-500/50'
+              : 'border-cyan-500/30 bg-gray-900/50 hover:bg-gray-900/70 hover:border-cyan-400/50'
           } ${isAnalyzing ? 'opacity-50 cursor-not-allowed' : ''}`}
         >
           <div className="flex flex-col items-center justify-center pt-5 pb-6">
             {selectedFile ? (
               <>
-                <FileImage className="w-12 h-12 mb-3 text-blue-500" />
-                <p className="mb-2 text-sm text-gray-700 font-medium">{selectedFile.name}</p>
-                <p className="text-xs text-gray-500">
+                <FileImage className="w-16 h-16 mb-4 text-cyan-400" />
+                <p className="mb-2 text-base text-cyan-100 font-medium">{selectedFile.name}</p>
+                <p className="text-sm text-cyan-400/70 font-mono">
                   {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
                 </p>
               </>
             ) : (
               <>
-                <Upload className="w-12 h-12 mb-3 text-gray-400" />
-                <p className="mb-2 text-sm text-gray-700">
-                  <span className="font-semibold">Click to upload</span> or drag and drop
+                <Upload className="w-16 h-16 mb-4 text-cyan-500/50" />
+                <p className="mb-2 text-base text-gray-300">
+                  <span className="font-semibold text-cyan-400">CLICK TO UPLOAD</span> <span className="text-gray-500">or drag and drop</span>
                 </p>
-                <p className="text-xs text-gray-500">PNG, JPG, JPEG, WEBP, TIFF, or PDF</p>
+                <p className="text-sm text-gray-500 font-mono">PNG, JPG, JPEG, WEBP, TIFF, PDF</p>
               </>
             )}
           </div>
@@ -97,9 +97,9 @@ export function FileUpload({ onFileSelect, isAnalyzing }: FileUploadProps) {
       {selectedFile && !isAnalyzing && (
         <button
           onClick={() => onFileSelect(selectedFile)}
-          className="w-full mt-4 px-6 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors"
+          className="w-full mt-6 px-6 py-4 bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-bold rounded-lg hover:from-cyan-500 hover:to-blue-500 transition-all shadow-lg shadow-cyan-600/50 border border-cyan-400/30 tracking-wider"
         >
-          Analyze Image
+          INITIATE SCAN
         </button>
       )}
     </div>
