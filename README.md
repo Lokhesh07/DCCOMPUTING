@@ -1,4 +1,3 @@
-Distributed Task Scheduling and Intelligent Load Balancing System
 
 1. Project Overview
 
